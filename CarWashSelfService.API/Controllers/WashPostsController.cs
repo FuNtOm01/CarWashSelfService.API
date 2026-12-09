@@ -46,6 +46,7 @@ public class WashPostsController(ApplicationDbContext db) : ControllerBase
     }
 
     // POST /api/washposts
+    [Authorize(Roles = "Admin")]
     [HttpPost]
     public async Task<ActionResult<WashPostDto>> Create([FromBody] WashPostCreateDto dto)
     {
@@ -57,6 +58,7 @@ public class WashPostsController(ApplicationDbContext db) : ControllerBase
     }
 
     // PUT /api/washposts/{id}
+    [Authorize(Roles = "Admin")]
     [HttpPut("{id:int}")]
     public async Task<IActionResult> Update(int id, [FromBody] WashPostUpdateDto dto)
     {
@@ -72,6 +74,7 @@ public class WashPostsController(ApplicationDbContext db) : ControllerBase
     }
 
     // DELETE /api/washposts/{id}
+    [Authorize(Roles = "Admin")]
     [HttpDelete("{id:int}")]
     public async Task<IActionResult> Delete(int id)
     {

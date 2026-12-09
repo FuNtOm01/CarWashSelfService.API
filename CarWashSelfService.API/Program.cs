@@ -74,3 +74,5 @@ app.UseAuthorization();    // ← потом «что тебе можно»
 app.MapControllers();
 
 app.Run();
+
+public partial class Program { }
