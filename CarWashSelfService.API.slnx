@@ -1,3 +1,7 @@
 <Solution>
+  <Folder Name="/Элементы решения/">
+    <File Path="coverage.runsettings" />
+  </Folder>
   <Project Path="CarWashSelfService.API/CarWashSelfService.API.csproj" />
+  <Project Path="CarWashSelfService.Tests/CarWashSelfService.Tests.csproj" Id="f2a80926-adaa-444c-8ec3-15fe943f66cc" />
 </Solution>

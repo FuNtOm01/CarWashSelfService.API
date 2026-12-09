@@ -5,6 +5,7 @@
 namespace CarWashSelfService.API.Migrations
 {
     /// <inheritdoc />
+    [System.Diagnostics.CodeAnalysis.ExcludeFromCodeCoverage]
     public partial class AddUserRole : Migration
     {
         /// <inheritdoc />

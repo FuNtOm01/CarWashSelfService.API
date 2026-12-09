@@ -35,12 +35,19 @@ public class StatsController(ApplicationDbContext db) : ControllerBase
     {
         var from = DateTime.UtcNow.Date.AddDays(-days);
 
-        var list = await db.PaymentTransactions.AsNoTracking()
+        // 1) Забираем только нужные поля простым запросом (транслируется любым провайдером)
+        var rows = await db.PaymentTransactions.AsNoTracking()
             .Where(p => p.Status == PaymentStatus.Succeeded && p.PaidAt >= from)
-            .GroupBy(p => p.PaidAt!.Value.Date)
+            .Select(p => new { p.PaidAt, p.Amount })
+            .ToListAsync();
+
+        // 2) Группируем в памяти приложения: переносимо между провайдерами без ограничений
+        var list = rows
+            .GroupBy(r => r.PaidAt!.Value.Date)
             .Select(g => new RevenueDayDto(g.Key, g.Sum(x => x.Amount)))
             .OrderByDescending(d => d.Date)
-            .ToListAsync();
+            .ToList();
+
         return Ok(list);
     }
 }

@@ -85,6 +85,7 @@ public class PaymentsController(ApplicationDbContext db) : ControllerBase
         };
 
         db.PaymentTransactions.Add(payment);
+        await db.SaveChangesAsync();
         await db.Entry(payment).Reference(p => p.User).LoadAsync();   // ← вот эта строка
                 return CreatedAtAction(nameof(GetById), new { id = payment.Id }, Map(payment));
     }
